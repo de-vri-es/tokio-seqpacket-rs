@@ -1,4 +1,4 @@
-main:
+v0.9.2 - 2026-12-28:
   * Handle more errors during the connect fase properly.
 
 v0.9.1 - 2026-08-11:
