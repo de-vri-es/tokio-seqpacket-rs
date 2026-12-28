@@ -34,7 +34,7 @@ and the `split()` API has been deprecated.
 ```rust
 use tokio_seqpacket::UnixSeqpacket;
 
-let mut socket = UnixSeqpacket::connect("/run/foo.sock").await?;
+let socket = UnixSeqpacket::connect("/run/foo.sock").await?;
 socket.send(b"Hello!").await?;
 
 let mut buffer = [0u8; 128];

@@ -109,7 +109,7 @@ impl UnixSeqpacketListener {
 	///
 	/// Note that this function does not return a remote address for the accepted connection.
 	/// This is because connected Unix sockets are anonymous and have no meaningful address.
-	pub fn poll_accept(&mut self, cx: &mut Context) -> Poll<std::io::Result<UnixSeqpacket>> {
+	pub fn poll_accept(&self, cx: &mut Context) -> Poll<std::io::Result<UnixSeqpacket>> {
 		let socket = loop {
 			let mut ready_guard = ready!(self.io.poll_read_ready(cx)?);
 
@@ -129,7 +129,7 @@ impl UnixSeqpacketListener {
 	///
 	/// Note that this function does not return a remote address for the accepted connection.
 	/// This is because connected Unix sockets are anonymous and have no meaningful address.
-	pub async fn accept(&mut self) -> std::io::Result<UnixSeqpacket> {
+	pub async fn accept(&self) -> std::io::Result<UnixSeqpacket> {
 		let socket = loop {
 			let mut ready_guard = self.io.readable().await?;
 
