@@ -9,7 +9,7 @@ async fn unix_seqpacket_listener() {
 	let path = dir.path().join("listener.sock");
 
 	let server_task = tokio::spawn({
-		assert!(let Ok(mut listener) = UnixSeqpacketListener::bind(&path));
+		assert!(let Ok(listener) = UnixSeqpacketListener::bind(&path));
 		assert!(let Ok(local_address) = listener.local_addr());
 		assert!(local_address == path);
 		async move {
@@ -41,7 +41,7 @@ async fn connect_blocking() {
 	let path = dir.path().join("listener.sock");
 
 	let server_task = tokio::spawn({
-		assert!(let Ok(mut listener) = UnixSeqpacketListener::bind(&path));
+		assert!(let Ok(listener) = UnixSeqpacketListener::bind(&path));
 		assert!(let Ok(local_address) = listener.local_addr());
 		assert!(local_address == path);
 		async move {

@@ -37,7 +37,7 @@ async fn address_without_null_byte() {
 	let name = random_abstract_name("\x01");
 	assert!(name.as_os_str().as_encoded_bytes().ends_with(&[1]), "{name:?}");
 
-	assert!(let Ok(mut listener) = UnixSeqpacketListener::bind(&name));
+	assert!(let Ok(listener) = UnixSeqpacketListener::bind(&name));
 	assert!(let Ok(local_addr) = listener.local_addr());
 	assert!(local_addr == name);
 
@@ -61,7 +61,7 @@ async fn address_ending_with_null_byte() {
 	let name = random_abstract_name("\x00");
 	assert!(name.as_os_str().as_encoded_bytes().ends_with(&[0]), "{name:?}");
 
-	assert!(let Ok(mut listener) = UnixSeqpacketListener::bind(&name));
+	assert!(let Ok(listener) = UnixSeqpacketListener::bind(&name));
 	assert!(let Ok(local_addr) = listener.local_addr());
 	assert!(local_addr == name);
 
