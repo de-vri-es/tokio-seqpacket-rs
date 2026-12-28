@@ -1,4 +1,4 @@
-main:
+v0.9.3 - 2026-12-28:
   * Switch to non-deprecated `AsyncFd::register()`.
 
 v0.9.2 - 2026-12-28:
