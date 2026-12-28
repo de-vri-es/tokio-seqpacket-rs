@@ -110,7 +110,10 @@ impl From<UnixSeqpacket> for OwnedFd {
 
 impl UnixSeqpacket {
 	pub(crate) fn new(socket: FileDesc) -> std::io::Result<Self> {
-		let io = AsyncFd::new(socket)?;
+		// SAFETY: FileDesc uniquely owns its file descriptor,
+		// and we don't swap out of it while the AsyncFd exists.
+		// We also don't expose anything that lets the user do it.
+		let io = unsafe { AsyncFd::register(socket)? };
 		Ok(Self { io })
 	}
 

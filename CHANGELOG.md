@@ -1,3 +1,6 @@
+main:
+  * Switch to non-deprecated `AsyncFd::register()`.
+
 v0.9.2 - 2026-12-28:
   * Handle more errors during the connect fase properly.
 
